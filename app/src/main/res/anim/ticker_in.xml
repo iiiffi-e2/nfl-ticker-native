@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Incoming segment: from one full flipper width to the right, to its resting place. Constant speed. -->
+<translate xmlns:android="http://schemas.android.com/apk/res/android"
+    android:duration="@integer/ticker_flip_interval"
+    android:fromXDelta="100%p"
+    android:toXDelta="0%p"
+    android:interpolator="@android:anim/linear_interpolator" />
