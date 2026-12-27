@@ -18,6 +18,15 @@
             </intent-filter>
         </activity>
 
+        <!-- The list of games that a tap on the strip opens, as a small dark dialog over the home screen. -->
+        <activity
+            android:name=".GamePickerActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Material.Dialog" />
+
         <receiver
             android:name=".TickerWidgetProvider"
             android:exported="true"

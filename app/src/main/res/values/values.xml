@@ -6,8 +6,11 @@
     <string name="no_games">NO GAMES YET</string>
     <string name="main_hint">Add the "NFL Ticker" widget from your home screen: touch and hold the home screen, Widgets, NFL Ticker PoC.</string>
 
-    <!-- One value drives both the flip interval and both animations, so a segment travels exactly one width per flip. -->
+    <!-- A segment travels one full width per flip. The slide ends 64 ms (about 4 frames) before the next flip.
+         With the two exactly equal, a flip can land before the last slide has ended; the flipper then starts its one
+         shared animation again while the old segment still holds it, and segments pile up on each other. -->
     <integer name="ticker_flip_interval">8000</integer>
+    <integer name="ticker_slide_duration">7936</integer>
 
     <!-- How thin the lit strip is. The widget itself cannot be lower than one row of the home screen grid. -->
     <dimen name="strip_height">24dp</dimen>
@@ -15,29 +18,10 @@
     <!-- A stadium LED ribbon board: black, amber lamps, green for the clock, red for a game in play. -->
     <color name="board">#0A0A0C</color>
     <color name="frame">#2A2A30</color>
+    <color name="unlit">#2C2822</color>
     <color name="amber">#FFB000</color>
     <color name="amber_dim">#9A6A00</color>
     <color name="green">#4DFF6A</color>
     <color name="red">#FF3B30</color>
     <color name="white">#F2F2F2</color>
-
-    <style name="Led">
-        <item name="android:layout_width">wrap_content</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:fontFamily">@font/doto_black</item>
-        <item name="android:textSize">12sp</item>
-        <item name="android:textColor">@color/amber</item>
-        <item name="android:maxLines">1</item>
-        <item name="android:includeFontPadding">false</item>
-    </style>
-    <style name="Led.Score">
-        <item name="android:layout_marginStart">5dp</item>
-    </style>
-    <style name="Led.Home">
-        <item name="android:layout_marginStart">9dp</item>
-    </style>
-    <style name="Led.Status">
-        <item name="android:layout_marginStart">9dp</item>
-        <item name="android:textColor">@color/white</item>
-    </style>
 </resources>
