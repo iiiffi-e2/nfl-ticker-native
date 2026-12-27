@@ -91,3 +91,5 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Note: the font file in this project (app/src/main/res/font/doto_black.ttf) is a fixed Black instance of Doto with a redrawn colon glyph (two single dots). It remains under the SIL Open Font License above.

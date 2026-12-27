@@ -12,13 +12,13 @@ A home screen widget whose tape of NFL scores moves by itself, with no widget up
 | Translate animations as XML resources | `res/anim/ticker_in.xml`, `res/anim/ticker_out.xml` |
 | `LinearInterpolator` | `android:interpolator="@android:anim/linear_interpolator"` in both |
 | In `100%p → 0%p`, out `0%p → -100%p` | both files; `%p` is the flipper's own width |
-| Duration and flip interval | flip every 8000 ms, slide 7936 ms. Exactly equal made segments pile up: a flip could land before the last slide ended, and the flipper restarts its one shared animation while the old segment still holds it. The 64 ms rest is the price |
+| Duration and flip interval | flip every 8000 ms; the incoming slide lasts 8000 ms, so the tape never rests. The outgoing slide runs at the same speed but ends at 7936 ms (99.2% of the way), so it has always ended before the next flip. With both exactly equal, segments piled up: the flipper restarts its one shared animation while the old segment still holds it |
 | Equal-width segments of several games | the tape is one drawing, 9 widget widths long, cut into 9 opaque pictures (`TickerRenderer.build`); a game can run across a cut |
 | Loops through all games | games are laid around the list until the 9 widths are full, and the spare room goes evenly into the gaps, so the end meets the start |
 | Scores refresh apart from the animation | `ScoreWorker` (WorkManager) calls `partiallyUpdateAppWidget()` with new pictures only; the flipper is not re-inflated |
 | No frequent updates to fake motion | `updatePeriodMillis="0"`; a full `updateAppWidget()` goes out only when the widget is added, resized or restored |
 | Look | a stadium LED ribbon board: a thin black strip (24 dp), unlit lamps as a dot grid, scores drawn by the app in the Doto dot-matrix font (SIL OFL, see FONT-LICENSE-OFL.txt): amber lamps, a red lamp and green clock for games in play. A font set in the layout XML did not show on Pixel Launcher, hence the pictures |
-| Taps | left sixth: one segment back; right sixth: one on (`RemoteViews.showPrevious/showNext`); the tape runs on from there. Middle: a list of the games, each opening its own ESPN page. A tap cannot open the game under the finger, and a drag is not offered: the picture moves but tap areas do not, the app is never told the tape's position, and the launcher keeps sideways swipes |
+| Taps | left sixth: one segment back; right sixth: one on (`RemoteViews.showPrevious/showNext`); the tape runs on from there. Middle: a list of the games (in play, up next, final), each opening its own ESPN page. A tap cannot open the game under the finger, and a drag is not offered: the picture moves but tap areas do not, the app is never told the tape's position, and the launcher keeps sideways swipes |
 
 The motion runs inside the launcher's process. The app's process can be dead and the tape still moves.
 

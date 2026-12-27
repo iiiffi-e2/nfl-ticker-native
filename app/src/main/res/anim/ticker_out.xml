@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Outgoing segment: from its resting place to one full flipper width to the left. Same speed and duration as ticker_in. -->
+<!-- Outgoing segment: to the left at the same speed as ticker_in (99.2% of a width in 99.2% of the interval). -->
 <translate xmlns:android="http://schemas.android.com/apk/res/android"
-    android:duration="@integer/ticker_slide_duration"
+    android:duration="@integer/ticker_out_duration"
     android:fromXDelta="0%p"
-    android:toXDelta="-100%p"
+    android:toXDelta="-99.2%p"
     android:interpolator="@android:anim/linear_interpolator" />

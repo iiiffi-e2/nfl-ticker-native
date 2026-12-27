@@ -6,11 +6,13 @@
     <string name="no_games">NO GAMES YET</string>
     <string name="main_hint">Add the "NFL Ticker" widget from your home screen: touch and hold the home screen, Widgets, NFL Ticker PoC.</string>
 
-    <!-- A segment travels one full width per flip. The slide ends 64 ms (about 4 frames) before the next flip.
-         With the two exactly equal, a flip can land before the last slide has ended; the flipper then starts its one
-         shared animation again while the old segment still holds it, and segments pile up on each other. -->
+    <!-- A segment travels one full width per flip, at one speed, with no rest.
+         The incoming slide lasts exactly one flip interval. The outgoing slide runs at the same speed but stops 64 ms
+         early (at 99.2% of the way, when 0.8% of it is left on screen), so that it has always ended before the next
+         flip. If it has not, the flipper starts its one shared animation again while the old segment still holds
+         it, and old segments stay on screen. -->
     <integer name="ticker_flip_interval">8000</integer>
-    <integer name="ticker_slide_duration">7936</integer>
+    <integer name="ticker_out_duration">7936</integer>
 
     <!-- How thin the lit strip is. The widget itself cannot be lower than one row of the home screen grid. -->
     <dimen name="strip_height">24dp</dimen>
