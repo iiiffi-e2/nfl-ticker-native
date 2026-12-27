@@ -32,9 +32,6 @@ object Scores {
     private const val ENDPOINT = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard"
     private const val PREFS = "scores"
     private const val KEY = "games"
-
-    /** Kickoff times and "today" are always Central Time, whatever zone the phone is set to. */
-    val ZONE: ZoneId = ZoneId.of("America/Chicago")
     private const val LOADED = "loaded"
 
     @Throws(IOException::class)
@@ -98,7 +95,7 @@ object Scores {
     }
 
     /** Live games first, then today's kickoffs, then finals. On a day with no game, what comes next leads. */
-    fun ordered(games: List<Game>, now: Long = System.currentTimeMillis(), zone: ZoneId = ZONE): List<Game> {
+    fun ordered(games: List<Game>, now: Long = System.currentTimeMillis(), zone: ZoneId = ZoneId.systemDefault()): List<Game> {
         fun dayOf(ms: Long) = Instant.ofEpochMilli(ms).atZone(zone).toLocalDate()
         val today = dayOf(now)
         val anyToday = games.any { dayOf(it.kickoff) == today }
@@ -112,7 +109,7 @@ object Scores {
     }
 
     /** "Q3 4:21", "Halftime", "Final OT", "4:25 PM", "Mon 8:15P". */
-    fun status(context: Context, g: Game, now: Long = System.currentTimeMillis(), zone: ZoneId = ZONE): String {
+    fun status(context: Context, g: Game, now: Long = System.currentTimeMillis(), zone: ZoneId = ZoneId.systemDefault()): String {
         val quarter = if (g.period > 4) "OT" else "Q${g.period}"
         if (g.state == "in") return when {
             g.statusName.contains("HALFTIME") -> "Halftime"
