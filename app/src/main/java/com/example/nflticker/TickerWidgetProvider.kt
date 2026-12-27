@@ -4,6 +4,7 @@ import android.app.Activity
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import android.widget.TextView
 import androidx.work.Constraints
@@ -17,6 +18,14 @@ import java.util.concurrent.TimeUnit
 
 /** The widget. It sends a full layout only when the launcher asks for one; it never updates to animate. */
 class TickerWidgetProvider : AppWidgetProvider() {
+    override fun onReceive(context: Context, intent: Intent) {
+        when (intent.action) {
+            TickerRenderer.ACTION_PREV -> TickerRenderer.step(context, forward = false)
+            TickerRenderer.ACTION_NEXT -> TickerRenderer.step(context, forward = true)
+            else -> super.onReceive(context, intent)
+        }
+    }
+
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
         TickerRenderer.pushFull(context, manager, ids)
         ScoreWorker.runNow(context)
@@ -37,13 +46,15 @@ class TickerWidgetProvider : AppWidgetProvider() {
  */
 class ScoreWorker(context: Context, params: WorkerParameters) : Worker(context, params) {
     override fun doWork(): Result {
+        val before = Scores.load(applicationContext)
         val games = runCatching { Scores.fetch() }.getOrNull()
         if (games != null) {
             Scores.save(applicationContext, games)
-            TickerRenderer.pushScores(applicationContext, games)
+            // The first scores come as a full update, so that the tape starts to move at once and from its start.
+            // Every later refresh only changes the texts, and the tape runs on.
+            if (before.isEmpty()) TickerRenderer.pushFull(applicationContext) else TickerRenderer.pushScores(applicationContext, games)
         }
-        val known = games ?: Scores.load(applicationContext)
-        enqueue(applicationContext, if (Scores.busy(known)) 10 else 60, ExistingWorkPolicy.APPEND_OR_REPLACE)
+        enqueue(applicationContext, if (Scores.busy(games ?: before)) 10 else 60, ExistingWorkPolicy.APPEND_OR_REPLACE)
         return Result.success()
     }
 

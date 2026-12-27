@@ -2,8 +2,7 @@
 
 A home screen widget whose tape of NFL scores moves by itself, with no widget updates driving the motion.
 
-**Status: written, not yet compiled or run.** It was written in a workspace with no Android SDK, emulator or device.
-The XML was checked to be well formed; the Kotlin has not been through a compiler. Treat the first build as part of the test.
+**Status:** built by GitHub Actions (`.github/workflows/build.yml`), which posts the APK as the release `latest`. Each build is first run on a device by whoever installs it.
 
 ## How it works
 
@@ -18,7 +17,8 @@ The XML was checked to be well formed; the Kotlin has not been through a compile
 | Loops through all games | 18 slots; with fewer games the list runs on from its start, so no segment has a blank |
 | Scores refresh apart from the animation | `ScoreWorker` (WorkManager) calls `partiallyUpdateAppWidget()`, which changes texts on the views the launcher already has and does not re-inflate the flipper |
 | No frequent updates to fake motion | `updatePeriodMillis="0"`; a full `updateAppWidget()` goes out only when the widget is added, resized or restored |
-| Look of the existing widget | deep purple ground, white score tiles, pink accent, soft lilac second text, dark-mode twin |
+| Look | a stadium LED ribbon board: a thin black strip (24 dp) over a grid of unlit dots, scores in the Doto dot-matrix font (SIL OFL, see FONT-LICENSE-OFL.txt), amber lamps, a red lamp and green clock for games in play |
+| Moving by hand | tap the left third of the strip for the segment before, the right third for the next one (`RemoteViews.showPrevious/showNext`), the middle to open the scoreboard; the tape runs on from where you put it. A finger drag is not offered: RemoteViews gives a ViewFlipper no drag handling, and the launcher keeps sideways swipes for its own pages |
 
 The motion runs inside the launcher's process. The app's process can be dead and the tape still moves.
 

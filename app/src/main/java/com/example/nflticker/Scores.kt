@@ -32,6 +32,7 @@ object Scores {
     private const val ENDPOINT = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard"
     private const val PREFS = "scores"
     private const val KEY = "games"
+    private const val LOADED = "loaded"
 
     @Throws(IOException::class)
     fun fetch(): List<Game> {
@@ -75,8 +76,11 @@ object Scores {
                 .put("a", JSONObject().put("c", g.away.code).put("p", g.away.score).put("w", g.away.winner))
                 .put("h", JSONObject().put("c", g.home.code).put("p", g.home.score).put("w", g.home.winner)))
         }
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY, array.toString()).apply()
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY, array.toString()).putBoolean(LOADED, true).apply()
     }
+
+    /** True once any scores have come in, also an empty week. */
+    fun everLoaded(context: Context): Boolean = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(LOADED, false)
 
     fun load(context: Context): List<Game> {
         val text = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, null) ?: return emptyList()
@@ -104,7 +108,7 @@ object Scores {
         return games.sortedWith(compareBy<Game> { rank(it) }.thenBy { if (it.state == "post") -it.kickoff else it.kickoff })
     }
 
-    /** "Q3 4:21", "Halftime", "Final OT", "Sun 1:00 PM". */
+    /** "Q3 4:21", "Halftime", "Final OT", "4:25 PM", "Mon 8:15P". */
     fun status(context: Context, g: Game, now: Long = System.currentTimeMillis(), zone: ZoneId = ZoneId.systemDefault()): String {
         val quarter = if (g.period > 4) "OT" else "Q${g.period}"
         if (g.state == "in") return when {
@@ -113,10 +117,12 @@ object Scores {
             else -> "$quarter ${g.clock}"
         }
         if (g.state == "post") return if (!g.completed) "Off" else if (g.period > 4) "Final OT" else "Final"
+        // Today: "4:25 PM". Another day: "MON 8:15P", to fit the strip.
         val at = Instant.ofEpochMilli(g.kickoff).atZone(zone)
-        val day = if (at.toLocalDate() == Instant.ofEpochMilli(now).atZone(zone).toLocalDate()) "Today" else at.format(DateTimeFormatter.ofPattern("EEE", Locale.getDefault()))
         val time = at.format(DateTimeFormatter.ofPattern(if (DateFormat.is24HourFormat(context)) "H:mm" else "h:mm a", Locale.getDefault()))
-        return "$day $time"
+        if (at.toLocalDate() == Instant.ofEpochMilli(now).atZone(zone).toLocalDate()) return time
+        val day = at.format(DateTimeFormatter.ofPattern("EEE", Locale.getDefault()))
+        return "$day " + time.replace(Regex("\\s?([AaPp])\\.?[Mm]\\.?$"), "$1")
     }
 
     /** True while a game is on, or one starts within 15 minutes (or should have started in the last 6 hours). */

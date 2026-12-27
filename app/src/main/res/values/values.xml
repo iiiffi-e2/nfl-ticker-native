@@ -2,52 +2,42 @@
 <resources>
     <string name="app_name">NFL Ticker PoC</string>
     <string name="widget_name">NFL Ticker</string>
-    <string name="badge">NFL</string>
-    <string name="loading">Getting scores</string>
+    <string name="loading">GETTING SCORES</string>
+    <string name="no_games">NO GAMES YET</string>
     <string name="main_hint">Add the "NFL Ticker" widget from your home screen: touch and hold the home screen, Widgets, NFL Ticker PoC.</string>
 
     <!-- One value drives both the flip interval and both animations, so a segment travels exactly one width per flip. -->
     <integer name="ticker_flip_interval">8000</integer>
 
-    <!-- The colors of the existing widget: deep purple ground, white score tiles, pink accent. -->
-    <color name="ground">#6B2AA0</color>
-    <color name="ink">#FFFFFF</color>
-    <color name="soft">#DED0EA</color>
-    <color name="accent">#FFC9E1</color>
-    <color name="on_accent">#451B69</color>
-    <color name="tile">#FFFFFF</color>
-    <color name="on_tile">#451B69</color>
+    <!-- How thin the lit strip is. The widget itself cannot be lower than one row of the home screen grid. -->
+    <dimen name="strip_height">24dp</dimen>
 
-    <style name="Ticker" />
-    <style name="Ticker.Code">
+    <!-- A stadium LED ribbon board: black, amber lamps, green for the clock, red for a game in play. -->
+    <color name="board">#0A0A0C</color>
+    <color name="frame">#2A2A30</color>
+    <color name="amber">#FFB000</color>
+    <color name="amber_dim">#9A6A00</color>
+    <color name="green">#4DFF6A</color>
+    <color name="red">#FF3B30</color>
+    <color name="white">#F2F2F2</color>
+
+    <style name="Led">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:textColor">@color/ink</item>
-        <item name="android:textSize">15sp</item>
-        <item name="android:textStyle">bold</item>
-        <item name="android:maxLines">1</item>
-    </style>
-    <style name="Ticker.Tile">
-        <item name="android:layout_width">wrap_content</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginStart">5dp</item>
-        <item name="android:minWidth">22dp</item>
-        <item name="android:gravity">center</item>
-        <item name="android:paddingStart">4dp</item>
-        <item name="android:paddingEnd">4dp</item>
-        <item name="android:background">@drawable/score_tile</item>
-        <item name="android:textColor">@color/on_tile</item>
-        <item name="android:textSize">15sp</item>
-        <item name="android:textStyle">bold</item>
-        <item name="android:fontFeatureSettings">tnum</item>
-        <item name="android:maxLines">1</item>
-    </style>
-    <style name="Ticker.Status">
-        <item name="android:layout_width">wrap_content</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginTop">2dp</item>
-        <item name="android:textColor">@color/soft</item>
+        <item name="android:fontFamily">@font/doto_black</item>
         <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/amber</item>
         <item name="android:maxLines">1</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="Led.Score">
+        <item name="android:layout_marginStart">5dp</item>
+    </style>
+    <style name="Led.Home">
+        <item name="android:layout_marginStart">9dp</item>
+    </style>
+    <style name="Led.Status">
+        <item name="android:layout_marginStart">9dp</item>
+        <item name="android:textColor">@color/white</item>
     </style>
 </resources>
